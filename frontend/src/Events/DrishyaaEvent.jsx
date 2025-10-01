@@ -4,7 +4,7 @@ import Highlight from './highlight';
 function DrishyaaEvent() {
     return ( <>
        <Drishyaa/>
-       <Highlight images={["/images/dhishani1.JPG","/images/dhishani2.JPG", "/images/dhishani3.JPG", "/images/dhishani4.JPG", "/images/dhishani5.JPG"] } />
+       <Highlight images={["/images/gallery1.JPG","/images/gallery2.JPG", "/images/Drishyaa3.png", "/images/Drishyaa2.png", "/images/Drishyaa5.png"] } />
     </> );
 }
 

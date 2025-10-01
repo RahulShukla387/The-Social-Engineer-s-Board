@@ -7,7 +7,7 @@ function Footer() {
         <>
         <div  className='bg-blue-900 text-white mt-40 '>
 
-   <Typography
+   {/* <Typography
   variant="h4" // controls size (h1–h6, body1, etc.)
   align="center" // equivalent of text-center
   sx={{
@@ -21,7 +21,7 @@ function Footer() {
   }}
 >
   Grooming Personality
-</Typography>
+</Typography> */}
 
         <div className="grid lg:grid-cols-[0.1fr_2fr_2fr_2fr_2fr_0.1fr]    ">
             <div></div>

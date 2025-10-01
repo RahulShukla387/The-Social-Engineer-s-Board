@@ -17,9 +17,10 @@ import Upload from './Upload/upload'
 
 import DhishaanEvent from './Events/DhishaanEvent'
 import DrishyaaEvent from './Events/DrishyaaEvent'
-import UtthaanEvent from './Events/UtthaanEvent'
+// import UtthaanEvent from './Events/UtthaanEvent'
 import UploadNotice from './Upload/UploadNotice'
 import UploadPoster from './Upload/UploadPoster'
+import CurrentEvent from './Events/CurrentEvent'
 
 function App() {
   return (
@@ -38,9 +39,10 @@ function App() {
           <Route path='/Upload' element={<Upload/>} />
           <Route path='/api/DrishyaaEvent' element={<DrishyaaEvent/>} />
           <Route path='/api/DhishaanEvent' element={<DhishaanEvent/>} />
-          <Route path='/api/UtthaanEvent' element={<UtthaanEvent/>} />
+          {/* <Route path='/api/UtthaanEvent' element={<UtthaanEvent/>} /> */}
           <Route path='/api/UploadNotice' element={<UploadNotice/>} />
           <Route path='/api/UploadPoster' element={<UploadPoster/>} />
+          <Route path='/api/CurrentEvent' element={<CurrentEvent/>} />
         </Routes>
       </main>
 

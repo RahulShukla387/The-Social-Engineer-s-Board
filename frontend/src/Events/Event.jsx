@@ -18,12 +18,6 @@ name: "Dhishaan",
 photo: "/images/DhishaanLogo.png",
 link: "/api/DhishaanEvent"
 },
-{
-name: "Utthaan",
-photo: "/images/UtthaanLogo.png",
-link: "/api/UtthaanEvent"
-
-},
 
 ];
 
@@ -31,7 +25,7 @@ link: "/api/UtthaanEvent"
     <div className='mt-[5%]'>
      <div className='text-center item-center'  >
                 <Typography
-  className='text-center mt-[10%] mb-10  text-gray-500'
+  className='text-center  mb-10  text-gray-500'
 variant="h2"
 sx={{
 fontWeight: 800,

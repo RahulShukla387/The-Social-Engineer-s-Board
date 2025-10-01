@@ -53,7 +53,7 @@ function Faculty() {
   }}
 >
   <CardMedia
-  className='rounded-bl-[7rem] rounded-br-[7rem]'
+  // className='rounded-bl-[7rem] rounded-br-[7rem]'
     component="img"
     image="/images/PallavGuptaSir.jpg"
     alt="Shivam Sir"
@@ -65,10 +65,13 @@ function Faculty() {
   />
   <CardContent sx={{ textAlign: "center" }}>
     <Typography variant="h6" fontWeight="bold">
-      Shivam Sir
+      Dr. Pallav Gupta
+    </Typography>
+    <Typography variant="body3" color="text.secondary">
+      Faculty Incharge 
     </Typography>
     <Typography variant="body2" color="text.secondary">
-      Faculty Advisor
+      Technical Subcouncil
     </Typography>
   </CardContent>
 </Card>
@@ -113,7 +116,7 @@ function Faculty() {
               component="img"
               image={member.photo}
               alt={member.name}
-               className='rounded-[9rem]'
+              //  className='rounded-[9rem]'
                 sx={{
                 height: 350,        // fixed height
                 objectFit: "cover", // fills space without stretching

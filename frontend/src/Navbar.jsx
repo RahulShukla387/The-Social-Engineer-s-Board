@@ -1,506 +1,390 @@
-// import * as React from 'react';
-// import AppBar from '@mui/material/AppBar';
-// import Box from '@mui/material/Box';
-// import Toolbar from '@mui/material/Toolbar';
-// import IconButton from '@mui/material/IconButton';
-// import Typography from '@mui/material/Typography';
-// import Menu from '@mui/material/Menu';
-// import MenuIcon from '@mui/icons-material/Menu';
-// import Container from '@mui/material/Container';
-// import Avatar from '@mui/material/Avatar';
-// import Button from '@mui/material/Button';
-// import Tooltip from '@mui/material/Tooltip';
-// import MenuItem from '@mui/material/MenuItem';
-// import AdbIcon from '@mui/icons-material/Adb';
-// import Drawer from "@mui/material/Drawer";
-// import Divider from "@mui/material/Divider";
-// import PeopleIcon from "@mui/icons-material/People";
-// import EventIcon from "@mui/icons-material/Event";
-// import PhotoLibraryIcon from "@mui/icons-material/PhotoLibrary";
-// import CampaignIcon from "@mui/icons-material/Campaign";
-// import CloudUploadIcon from "@mui/icons-material/CloudUpload";
-// import HomeIcon from "@mui/icons-material/Home";
-// import { Link } from 'react-router-dom';
-// import { motion } from "framer-motion";
-// // import Typography from "@mui/material/Typography";
+// import React, { useState, useEffect } from 'react';
+// import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+// import { faHome, faUsers, faCalendarAlt, faBullhorn, faUpload } from '@fortawesome/free-solid-svg-icons';
+// // Note: Since this environment assumes no React Router is set up, 
+// // <Link> is replaced with a standard <a> tag for portability, 
+// // though the path structure is retained.
 
-// // const pages = ['Members', 'Events', 'Gallery', 'Notice', 'Upload', ];
+// // --- Color and Data Constants (Matching Home.jsx) ---
+// const SEB_PRIMARY = '#1E3A8A';   // Dark Blue
+// // const SEB_SECONDARY = '#F59E0B'; // Amber/Orange
+
 // const pages = [
-//   { label: "Home", icon: <HomeIcon /> , path: "/" },
-//   { label: "Members", icon: <PeopleIcon /> , path: "/Members" },
-//   { label: "Events", icon: <EventIcon /> , path: "/Events" },
-//   { label: "Gallery", icon: <PhotoLibraryIcon />, path: "/Gallery" },
-//   { label: "Notice", icon: <CampaignIcon /> , path: "/Notice" },
-//   { label: "Upload", icon: <CloudUploadIcon /> , path: "/Upload" },
+//     { label: "Home", path: "/", icon: faHome },
+//     { label: "Members", path: "/Members", icon: faUsers },
+//     { label: "Events", path: "/Events", icon: faCalendarAlt },
+//     { label: "Notice", path: "/Notice", icon: faBullhorn},
+//     { label: "Upload", path: "/Upload", icon: faUpload },
 // ];
-// const text = "The Social Engineer's Board";
 
-//   const letterVariants = {
-//     hidden: { opacity: 0, y: 30 },
-//     visible: (i) => ({
-//       opacity: 1,
-//       y: 0,
-//       transition: {
-//         delay: i * 0.05,
-//         duration: 0.4,
-//       },
-//     }),
-//   };
+// const FULL_TITLE = "The Social Engineer's Board";
 
-// const settings = ['Profile', 'Account', 'Dashboard', 'Logout'];
+// // --- Typing Animation Component ---
+// const TypingTitle = ({ text }) => {
+//     const [displayedText, setDisplayedText] = useState('');
+//     const [index, setIndex] = useState(0);
+//     const typingSpeed = 70; // ms per character
+//     const delayBeforeRestart = 2500; // ms
 
-// function Navbar() {
-//   const [anchorElNav, setAnchorElNav] = React.useState(null);
-//   const [anchorElUser, setAnchorElUser] = React.useState(null);
+//     useEffect(() => {
+//         if (index < text.length) {
+//             const timeout = setTimeout(() => {
+//                 setDisplayedText(prev => prev + text[index]);
+//                 setIndex(index + 1);
+//             }, typingSpeed);
+//             return () => clearTimeout(timeout);
+//         } else if (index === text.length) {
+//             // Once typing is complete, wait for the delay period
+//             const resetTimeout = setTimeout(() => {
+//                 setDisplayedText('');
+//                 setIndex(0);
+//             }, delayBeforeRestart);
+//             return () => clearTimeout(resetTimeout);
+//         }
+//     }, [index, text]);
 
-//   const handleOpenNavMenu = (event) => {
-//     setAnchorElNav(event.currentTarget);
-//   };
-
-//   const handleCloseNavMenu = () => {
-//     setAnchorElNav(null);
-//   };
-
-//   return (
-//     <AppBar  position="fixed">
-//       <Container className="   text-white shadow-md h-15"  maxWidth="xl">
-//         <Toolbar disableGutters>
-//             <a href="/">
-//             <img  className='rounded-full w-12 bg-blue-800 ' src="\images\seblogo-removebg-preview.png" alt="" />
-//             </a>
-// <motion.div
-//       initial="hidden"
-//       animate="visible"
-//       exit="hidden"
-//       variants={{
-//         visible: {
-//           transition: {
-//             staggerChildren: 0.05,
-//           },
-//         },
-//       }}
-//       transition={{ repeat: Infinity, repeatType: "mirror", duration: 5 }}
-//     >
-//       <Typography
-//         variant="h6"
-//         component="a"
-//         href="/"
-//         sx={{
-//           display: { xs: "none", md: "flex" },
-//           fontFamily: "Montserrat, sans-serif",
-//           fontWeight: 800,
-//           fontSize: "1.25rem",
-//           textDecoration: "none",
-//           background: "linear-gradient(90deg, #e1e3e6ff, #FFC107, #32269cff)",
-//           backgroundSize: "200% 200%",
-//           WebkitBackgroundClip: "text",
-//           WebkitTextFillColor: "transparent",
-//         }}
-//       >
-//         {text.split("").map((char, i) => (
-//           <motion.span
-//             key={i}
-//             custom={i}
-//             variants={letterVariants}
-//             style={{ display: "inline-block" }}
-//           >
-//             {char === " " ? "\u00A0" : char}
-//           </motion.span>
-//         ))}
-//       </Typography>
-//     </motion.div>
-
-
-// {/* //todo writing for seb small size */}
-//           <Typography
-//           className='hidden md:block lg:hidden'
-//   variant="h6"
-//   noWrap
-//   component="a"
-//   href="/"
-//   sx={{
-//     display: { xs: 'none', md: 'flex' },
-//     fontFamily: 'Montserrat, sans-serif',
-//     fontWeight: 800,
-//     fontSize: '1.25rem',
-//     background: 'linear-gradient(90deg, #0047AB, #FFC107, #32269cff)',
-//     backgroundSize: '200% 200%',
-//     WebkitBackgroundClip: 'text',
-//     WebkitTextFillColor: 'transparent',
-//     animation: 'gradientMove 6s ease infinite',
-//     textDecoration: 'none',
-//   }}
-// >
-//   SEB
-// </Typography>
-    
-
-//           <Box  sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
-//             <IconButton
-//               size="large"
-//               aria-label="account of current user"
-//               aria-controls="menu-appbar"
-//               aria-haspopup="true"
-//               onClick={handleOpenNavMenu}
-//               color="inherit"
+//     // The text now uses a single, solid color matching the SEB_PRIMARY blue.
+//     return (
+//         <a href="/" className="flex items-center space-x-2 no-underline">
+//             <h1 
+//                 className={`text-xl font-extrabold tracking-wide min-h-[1.5em] text-[${SEB_PRIMARY}]`}
 //             >
-//               <MenuIcon />
-//             </IconButton>
-//             <Menu
-//               id="menu-appbar"
-//               anchorEl={anchorElNav}
-//               anchorOrigin={{
-//                 vertical: 'bottom',
-//                 horizontal: 'left',
-//               }}
-//               keepMounted
-//               transformOrigin={{
-//                 vertical: 'top',
-//                 horizontal: 'left',
-//               }}
-//               open={Boolean(anchorElNav)}
-//               onClose={handleCloseNavMenu}
-//               sx={{ display: { xs: 'block', md: 'none' } }}
-//             >
-             
-//               {
-//   pages.map((page) => (
-//     <MenuItem key={page.label} onClick={handleCloseNavMenu}
-//     // todo Add this line to  connect link
-//       component = {Link}
-//         to = {page.path}
-//     >
-//       <Typography sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-//          {page.label}
-//       </Typography>
-//     </MenuItem>
-//   ))
-// }
+//                 {displayedText}
+//                 {/* Flashing cursor simulation */}
+//                 <span className="animate-pulse" style={{ color: SEB_PRIMARY }}>|</span>
+//             </h1>
+//         </a>
+//     );
+// };
 
-//             </Menu>
-//           </Box>
-//           <Box className='shadow hover:shadow-lg' sx={{ ml: "20%", flexGrow: 1, display: { xs: 'none', md: 'flex'  } }}>
-//             {pages.map((page) => (
-//               <Button
-//                 key={page.label}
-//                 onClick={handleCloseNavMenu}
-//                 //todo To Navigate through Buttons
-//                  component = {Link}
-//                   to = {page.path}
-//                 sx={{ my: 2,mx:1, color: 'white', display: 'block',  '&:hover': {
-//       backgroundColor: 'transparent', // removes the blue hover
-//       color: '#FFD700', // optional: change text/icon color on hover (e.g., gold)
-//     }, }}
-//               >
-//                 <div className='flex' >
-//                  <div>
-//                {page.icon} 
-//                  </div> &nbsp; &nbsp;
-//                  <div>
-//                {page.label}
-//                  </div>
-                
+
+// // --- Main Navbar Component ---
+// const Navbar = () => {
+//     const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+//     return (
+//         <header 
+//             className="bg-white sticky top-0 z-20 shadow-md transition-all duration-300"
+//             style={{ borderBottom: `2px solid ${SEB_PRIMARY}1a` }} // Subtle bottom border
+//         >
+//             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+
+//                 {/* Left Side: Logo and Animated Title */}
+//                 <div className="flex items-center space-x-4">
+//                     {/* SEB Logo (Assuming you have access to the image path) */}
+//                     <a href="/">
+//                         <img 
+//                             src="/images/seblogo-removebg-preview.png" 
+//                             alt="SEB Logo" 
+//                             className="rounded-full w-10 h-10 object-cover p-1 shadow-inner"
+//                             style={{ backgroundColor: SEB_PRIMARY }}
+//                         />
+//                     </a>
+                    
+//                     {/* Desktop Animated Title */}
+//                     <div className="hidden md:block">
+//                         <TypingTitle text={FULL_TITLE} />
+//                     </div>
+                    
+//                     {/* Mobile Title */}
+//                     <h1 className="text-xl font-extrabold md:hidden" style={{ color: SEB_PRIMARY }}>SEB</h1>
 //                 </div>
-//               </Button>
-//             ))}
 
-//           </Box>
-//             {/* for mmmut */}
-//                <Typography  variant="h6" noWrap component="a"
-//             href="https://mmmut.ac.in/"
-//             sx={{
-//               display: { xs: 'none', md: 'flex' },
-//               fontFamily: 'montserrat',
-//               fontWeight: 700,
-//               letterSpacing: '.1rem',
-//               color: 'inherit',
-//               textDecoration: 'none',
-//             }}
-//           >
-//             MMMUT
-//           </Typography>
-//               <a href="https://mmmut.ac.in/">
-//             <img  className=' ml-1 rounded-full w-10 bg-blue-800 ' src="\public\images\mmmut logo.jpeg" alt="" />
-//             </a>
-//         </Toolbar>
-//       </Container>
-//     </AppBar>
-//   );
-// }
+//                 {/* Right Side: Desktop Nav Links (Hidden on Mobile) */}
+//                 <nav className="hidden md:flex items-center space-x-6">
+//                     {pages.map((page) => (
+//                         <a 
+//                             key={page.label}
+//                             href={page.path}
+
+//                             className={`
+//                                 text-gray-600 font-medium text-sm py-1 relative group transition duration-300
+//                                 hover:text-gray-900 
+//                                 hover:font-semibold
+//                             `}
+//                         >   
+//                             <FontAwesomeIcon icon={page.icon} />
+//                             {page.label}
+//                             {/* Underline effect on hover */}
+//                             <span 
+//                                 className="absolute bottom-0 left-0 w-full h-0.5 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
+//                                 // style={{ backgroundColor: SEB_SECONDARY }}
+//                             ></span>
+//                         </a>
+//                     ))}
+                    
+//                     {/* MMMUT Logo/Link */}
+//                     <a 
+//                         href="https://mmmut.ac.in/" 
+//                         target="_blank" 
+//                         rel="noopener noreferrer" 
+//                         className="flex items-center space-x-2 text-gray-700 hover:text-gray-900 transition duration-150 ml-4"
+//                     >
+//                         <span className="text-sm font-semibold">MMMUT</span>
+//                         <img 
+//                             src="/images/mmmut logo.jpeg" 
+//                             alt="MMMU Logo" 
+//                             className="w-8 h-8 rounded-full object-cover" 
+//                             style={{ border: `2px solid ${SEB_PRIMARY}` }}
+//                         />
+//                     </a>
+//                 </nav>
+
+//                 {/* Mobile Menu Button (Hamburger Icon) */}
+//                 <div className="md:hidden">
+//                     <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2 rounded-md focus:outline-none" aria-label="Toggle menu">
+//                         <svg className="w-6 h-6" fill="none" stroke={SEB_PRIMARY} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+//                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={isMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16m-7 6h7"}></path>
+//                         </svg>
+//                     </button>
+//                 </div>
+
+//             </div>
+
+//             {/* Mobile Menu Dropdown (Animated with Transition) */}
+//             <div 
+//                 className={`md:hidden overflow-hidden transition-max-height duration-500 ease-in-out ${isMenuOpen ? 'max-h-96' : 'max-h-0'}`}
+//                 style={{ maxHeight: isMenuOpen ? '500px' : '0' }} // Custom transition for max-height
+//             >
+//                 <div className="flex flex-col space-y-2 p-4 border-t border-gray-100">
+//                     {pages.map((page) => (
+//                         <a 
+//                             key={page.label}
+//                             href={page.path}
+//                             onClick={() => setIsMenuOpen(false)}
+//                             className={`block px-3 py-2 text-base rounded-lg transition duration-150 text-gray-700 hover:bg-gray-50 hover:text-[${SEB_PRIMARY}] font-medium`}
+//                         >
+//                             {page.label}
+//                         </a>
+//                     ))}
+//                     <a 
+//                         href="https://mmmut.ac.in/" 
+//                         target="_blank" 
+//                         rel="noopener noreferrer" 
+//                         className={`block px-3 py-2 text-base rounded-lg transition duration-150 text-gray-700 hover:bg-gray-50 hover:text-[${SEB_PRIMARY}] font-medium border-t mt-2`}
+//                     >
+//                         Visit MMMUT Portal
+//                     </a>
+//                 </div>
+//             </div>
+//         </header>
+//     );
+// };
+
 // export default Navbar;
+import React, { useState, useEffect } from 'react';
 
-import * as React from 'react';
-import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
-import Toolbar from '@mui/material/Toolbar';
-import IconButton from '@mui/material/IconButton';
-import Typography from '@mui/material/Typography';
-import Menu from '@mui/material/Menu';
-import MenuIcon from '@mui/icons-material/Menu';
-import Container from '@mui/material/Container';
-import Button from '@mui/material/Button';
-import MenuItem from '@mui/material/MenuItem';
-import { Link } from 'react-router-dom';
-import PeopleIcon from "@mui/icons-material/People";
-import EventIcon from "@mui/icons-material/Event";
-import PhotoLibraryIcon from "@mui/icons-material/PhotoLibrary";
-import CampaignIcon from "@mui/icons-material/Campaign";
-import CloudUploadIcon from "@mui/icons-material/CloudUpload";
-import HomeIcon from "@mui/icons-material/Home";
-import { motion, AnimatePresence } from "framer-motion";
-import GoogleIcon from "@mui/icons-material/Google";
+// --- SVG Icon Component ---
+// I've replaced the FontAwesome icons with inline SVGs to remove external dependencies
+// that were causing the compilation error.
+const Icon = ({ name, className }) => {
+    const iconProps = {
+        className: className,
+        xmlns: "http://www.w3.org/2000/svg",
+        fill: "none",
+        viewBox: "0 0 24 24",
+        stroke: "currentColor",
+        strokeWidth: 2
+    };
+
+    switch (name) {
+        case 'home':
+            return <svg {...iconProps}><path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>;
+        case 'users':
+            return <svg {...iconProps}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M15 21v-1a6 6 0 00-1.78-4.125a4 4 0 00-6.44 0A6 6 0 003 20v1z" /></svg>;
+        case 'calendar':
+            return <svg {...iconProps}><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>;
+        case 'bullhorn':
+            return <svg {...iconProps}><path strokeLinecap="round" strokeLinejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-2.433 9.168-6M10.322 16.672C12.18 13.65 15.245 12 18.5 12h.083a2.498 2.498 0 002.417-2.316l.002-.016a2.5 2.5 0 00-2.5-2.5h-.083a4.5 4.5 0 00-4.417 3.328M12 12l-1.07-1.07" /></svg>;
+        case 'upload':
+            return <svg {...iconProps}><path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>;
+        case 'Gallery':
+  return (
+    <svg {...iconProps} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 17m0 0l4-4m-4 
+           4H4a2 2 0 01-2-2V6a2 2 0 012-2h16a2 2 0 
+           012 2v9a2 2 0 01-2 2z"
+      />
+    </svg>
+  );
+
+        default:
+            return null;
+    }
+};
+
+
+// --- Color and Data Constants ---
+const SEB_PRIMARY = 'rgba(111, 111, 206, 1)'; // Dark Blue
 
 const pages = [
-  { label: "Home", icon: <HomeIcon />, path: "/" },
-  { label: "Members", icon: <PeopleIcon />, path: "/Members" },
-  { label: "Events", icon: <EventIcon />, path: "/Events" },
-  // { label: "Gallery", icon: <PhotoLibraryIcon />, path: "/Gallery" },
-  { label: "Notice", icon: <CampaignIcon />, path: "/Notice" },
-  { label: "Upload", icon: <CloudUploadIcon />, path: "/Upload" },
-  // { label: "Sign In", icon: <CloudUploadIcon />, path: "/http://localhost:5000/auth/google" },
-
+    { label: "Home", path: "/", icon: "home" },
+    { label: "Members", path: "/Members", icon: "users" },
+    { label: "Events", path: "/Events", icon: "calendar" },
+    { label: "Notice", path: "/Notice", icon: "bullhorn" },
+    { label: "Gallery", path: "/Gallery", icon: "bullhorn" },
+    { label: "Upload", path: "/Upload", icon: "upload" },
 ];
 
-const text = "The Social Engineer's Board";
+const FULL_TITLE = "The Social Engineer's Board";
 
-const containerVariants = {
-  visible: {
-    transition: {
-      staggerChildren: 0.06,
-    }
-  },
-  exit: {
-    transition: {
-      staggerChildren: 0.03,
-      staggerDirection: -1,
-    }
-  }
+// --- Typing Animation Component ---
+const TypingTitle = ({ text }) => {
+    const [displayedText, setDisplayedText] = useState('');
+    const [index, setIndex] = useState(0);
+    const typingSpeed = 70; // ms per character
+    const delayBeforeRestart = 2500; // ms
+
+    useEffect(() => {
+        if (index < text.length) {
+            const timeout = setTimeout(() => {
+                setDisplayedText(prev => prev + text[index]);
+                setIndex(index + 1);
+            }, typingSpeed);
+            return () => clearTimeout(timeout);
+        } else if (index === text.length) {
+            const resetTimeout = setTimeout(() => {
+                setDisplayedText('');
+                setIndex(0);
+            }, delayBeforeRestart);
+            return () => clearTimeout(resetTimeout);
+        }
+    }, [index, text]);
+
+    return (
+        <a href="/" className="flex items-center space-x-2 no-underline">
+            <h1
+                className={`text-xl font-extrabold tracking-wide min-h-[1.5em] text-[${SEB_PRIMARY}]`}
+            >
+                {displayedText}
+                <span className="animate-pulse" style={{ color: SEB_PRIMARY }}>|</span>
+            </h1>
+        </a>
+    );
 };
 
-const letterVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
-  exit: { opacity: 0, y: -20, transition: { duration: 0.2 } }
+
+// --- Main Navbar Component ---
+const Navbar = () => {
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [activePage, setActivePage] = useState('');
+
+    useEffect(() => {
+        setActivePage(window.location.pathname);
+    }, []);
+
+
+    return (
+        <header
+            className="bg-white sticky top-0 z-20 shadow-md transition-all duration-300"
+            style={{ borderBottom: `2px solid ${SEB_PRIMARY}1a` }}
+        >
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+
+                {/* Left Side: Logo and Animated Title */}
+                <div className="flex items-center space-x-4">
+                    <a href="/">
+                        <img
+                            src="/images/seblogo-removebg-preview.png"
+                            alt="SEB Logo"
+                            className="rounded-full w-10 h-10 object-cover p-1 shadow-inner"
+                            // style={{ backgroundColor: SEB_PRIMARY }}
+                        />
+                    </a>
+                    <div className="hidden md:block">
+                        <TypingTitle text={FULL_TITLE} />
+                    </div>
+                    <h1 className="text-xl font-extrabold md:hidden" style={{ color: SEB_PRIMARY }}>SEB</h1>
+                </div>
+
+                {/* Right Side: Desktop Nav Links */}
+                <nav className="hidden md:flex items-center space-x-2">
+                    {pages.map((page) => (
+                        <a
+                            key={page.label}
+                            href={page.path}
+                            className={`
+                                text-sm py-1 px-2 rounded-md relative group transition-colors duration-300
+                                ${activePage === page.path
+                                    ? `bg-blue-100 text-[${SEB_PRIMARY}] font-semibold`
+                                    : `text-gray-600 hover:text-gray-900 hover:font-semibold font-medium`
+                                }
+                            `}
+                        >
+                            <Icon name={page.icon} className="inline-block h-4 w-4 mr-1 align-middle" />
+                            {page.label}
+                            {/* Underline effect restored from original design */}
+                            {/* <span
+                                className="absolute bottom-0 left-0 w-full h-0.5 bg-blue-800 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
+                            ></span> */}
+                        </a>
+                    ))}
+                    <a
+                        href="https://mmmut.ac.in/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center space-x-2 text-gray-700 hover:text-gray-900 transition duration-150 ml-4"
+                    >
+                        <span className="text-sm ">MMMUT</span>
+                        <img
+                            src="/images/mmmutLogo.jpeg"
+                            alt="MMMU Logo"
+                            className="w-8 h-8 rounded-full object-cover"
+                            // style={{ border: `2px solid ${SEB_PRIMARY}` }}
+                        />
+                    </a>
+                </nav>
+
+                {/* Mobile Menu Button */}
+                <div className="md:hidden">
+                    <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2 rounded-md focus:outline-none" aria-label="Toggle menu">
+                        <svg className="w-6 h-6" fill="none" stroke={SEB_PRIMARY} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={isMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16m-7 6h7"}></path>
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+
+            {/* Mobile Menu Dropdown */}
+            <div
+                className={`md:hidden overflow-hidden transition-all duration-500 ease-in-out ${isMenuOpen ? 'max-h-96' : 'max-h-0'}`}
+            >
+                <div className="flex flex-col space-y-2 p-4 border-t border-gray-100">
+                    {pages.map((page) => (
+                        <a
+                            key={page.label}
+                            href={page.path}
+                            onClick={() => setIsMenuOpen(false)}
+                             className={`
+                                block px-3 py-2 text-base rounded-lg transition-colors duration-150 font-medium
+                                ${activePage === page.path
+                                    ? `bg-blue-100 text-[${SEB_PRIMARY}]`
+                                    : `text-gray-700 hover:bg-gray-50 hover:text-[${SEB_PRIMARY}]`
+                                }
+                            `}
+                        >
+                             {/* Icons removed from mobile view to match original design */}
+                             {page.label}
+                        </a>
+                    ))}
+                    <a
+                        href="https://mmmut.ac.in/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`block px-3 py-2 text-base rounded-lg transition duration-150 text-gray-700 hover:bg-gray-50 hover:text-[${SEB_PRIMARY}] font-medium border-t mt-2`}
+                    >
+                        Visit MMMUT Portal
+                    </a>
+                </div>
+            </div>
+        </header>
+    );
 };
-
-function AnimatedTitle() {
-  const letters = text.split("");
-  const [show, setShow] = React.useState(true);
-
-  React.useEffect(() => {
-    const interval = setInterval(() => setShow(v => !v), 2600);
-    return () => clearInterval(interval);
-  }, []);
-
-  return (
-    <Box sx={{ minHeight: 48, display: "flex", alignItems: "center", overflow: "hidden" }}>
-      <AnimatePresence mode="wait">
-        {show && (
-          <motion.div
-            style={{ display: "flex" }}
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            exit="exit"
-            key={show.toString()}
-          >
-            {letters.map((char, index) => (
-              <motion.span
-                key={index}
-                variants={letterVariants}
-                style={{
-                  fontWeight: 800,
-                  fontSize: "1.5rem",
-                  fontFamily: "Montserrat, sans-serif",
-                  background: "linear-gradient(90deg, #f2f1eeff, #4fa8a8ff, #a6ad7dff 85%)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  whiteSpace: char === " " ? "pre" : "normal",
-                  marginRight: char === " " ? "0.15em" : 0,
-                }}
-              >
-                {char}
-              </motion.span>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </Box>
-  );
-}
-
-function Navbar() {
-  const [anchorElNav, setAnchorElNav] = React.useState(null);
-
-  const handleOpenNavMenu = (event) => setAnchorElNav(event.currentTarget);
-  const handleCloseNavMenu = () => setAnchorElNav(null);
-
-  return (
-    <AppBar
-      position="fixed"
-      elevation={0}
-      sx={{
-        backdropFilter: "blur(8px)",
-        // background: "rgba(30, 34, 66, 0.87)",
-        borderBottom: "1.5px solid #32326c36",
-        boxShadow: "0 2px 17px 0 #32269c22"
-      }}
-    >
-      <Container maxWidth="xl" sx={{ py: 1 }}>
-        <Toolbar disableGutters variant="dense">
-
-          {/* Logo */}
-          <a href="/">
-            <img
-              src="/images/seblogo-removebg-preview.png"
-              alt="Logo"
-              style={{ width: 44, borderRadius: "50%" }}
-            />
-          </a>
-
-          {/* Animated Title */}
-          <Box sx={{ ml: 2, display: { xs: 'none', md: 'flex' }, alignItems: "center" }}>
-            <AnimatedTitle />
-          </Box>
-
-          {/* Mobile Logo Text */}
-          <Typography
-            variant="h6"
-            component="a"
-            href="/"
-            sx={{
-              ml: 2,
-              display: { xs: "flex", md: "none" },
-              fontFamily: "Montserrat, sans-serif",
-              fontWeight: 800,
-              fontSize: '1.25rem',
-              background: "linear-gradient(90deg, #0047AB, #FFC107, #32269cff)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              textDecoration: 'none',
-            }}
-          >
-            SEB
-          </Typography>
-
-          {/* Hamburger Menu for small screens */}
-          <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' }, justifyContent: "flex-end" }}>
-            <IconButton
-              size="large"
-              color="inherit"
-              onClick={handleOpenNavMenu}
-            >
-              <MenuIcon />
-            </IconButton>
-
-            <Menu
-              anchorEl={anchorElNav}
-              open={Boolean(anchorElNav)}
-              onClose={handleCloseNavMenu}
-              sx={{ display: { xs: 'block', md: 'none' } }}
-            >
-              {pages.map(({ label, icon, path }) => (
-                <MenuItem
-                  key={label}
-                  onClick={handleCloseNavMenu}
-                  component={Link}
-                  to={path}
-                  sx={{ px: 2, py: 1, '&:hover': { bgcolor: "#335ed529" } }}
-                >
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                    {icon}
-                    {label}
-                  </Box>
-                </MenuItem>
-              ))}
-              
-            </Menu>
-          </Box>
-
-          {/* Navigation for medium/large screens */}
-          <Box
-            sx={{
-              ml: 6,
-              flexGrow: 1,
-              display: { xs: 'none', md: 'flex' },
-              alignItems: "center",
-              justifyContent: "flex-end",
-              gap: 2
-            }}
-          >
-            {pages.map(({ label, icon, path }) => (
-              <Button
-                key={label}
-                component={Link}
-                to={path}
-                sx={{
-                  color: "white",
-                  fontWeight: 700,
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 1.2,
-                  position: "relative",
-                  px: 1.2,
-                  fontSize: "1rem",
-                  letterSpacing: ".03em",
-                  background: "transparent",
-                  '&:after': {
-                    content: "''",
-                    display: "block",
-                    position: "absolute",
-                    left: "22%",
-                    bottom: 6,
-                    width: 0,
-                    height: 2.5,
-                    background: "linear-gradient(90deg,#FFC107, #32269cff 85%)",
-                    borderRadius: 7,
-                    transition: "width 0.3s cubic-bezier(.5,0,0,1)",
-                  },
-                  '&:hover:after': {
-                    width: "60%",
-                  },
-                  '&:hover': {
-                    color: "#FFD700",
-                    background: "rgba(255,255,255,0.06)"
-                  },
-                }}
-              >
-                {icon}
-                {label}
-              </Button>
-            ))}
-          </Box>
-
-          {/* MMMUT Logo */}
-          <Typography
-            variant="h6"
-            component="a"
-            href="https://mmmut.ac.in/"
-            sx={{
-              ml: 4,
-              display: { xs: 'none', md: 'flex' },
-              fontFamily: 'montserrat',
-              fontWeight: 700,
-              color: 'inherit',
-              fontSize: "1.07rem",
-              textDecoration: 'none',
-              letterSpacing: '.1rem'
-            }}
-          >
-            MMMUT
-          </Typography>
-          <a href="https://mmmut.ac.in/">
-            <img
-              className='ml-2 rounded-full bg-blue-800'
-              style={{ width: 38, border: "2px solid #5100D2", boxShadow: "0 1px 6px #008ffb49" }}
-              src="/images/mmmut logo.jpeg"
-              alt="MMMU Logo"
-            />
-          </a>
-        </Toolbar>
-      </Container>
-    </AppBar>
-  );
-}
 
 export default Navbar;
+

@@ -107,6 +107,19 @@ app.post("/api/UploadNotice", isLoggedIn, isAdmin, upload.single("file"), async 
    const AllNotice = await Notice.find({}).sort({ createdAt: -1 });
    res.send(AllNotice);
  })
+// DELETE notice by ID
+app.delete("/api/notice/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    await Notice.findByIdAndDelete(id);
+    res.status(200).json({ message: "Notice deleted successfully" });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Error deleting notice" });
+  }
+});
+
+
 
 
   app.get("/api/debug", (req, res) => {
@@ -124,9 +137,9 @@ app.post("/api/UploadNotice", isLoggedIn, isAdmin, upload.single("file"), async 
 //   console.log( await User.find({}) );
 // }
 // print();
-app.listen(port,()=>{
-    console.log("Website Working Properly on port  " + port);
-})
+// app.listen(port,()=>{
+//     console.log("Website Working Properly on port  " + port);
+// })
 
 // //todo Google login
 // Start Google login
@@ -141,7 +154,7 @@ app.get(
   passport.authenticate("google", { failureRedirect: "/login" }),
   (req, res) => {
     // Successful login
-    res.redirect("http://localhost:5173/"); 
+    res.redirect("http://localhost:5173/api/UploadNotice"); 
   }
 );
 
@@ -152,7 +165,9 @@ app.get("/logout", (req, res) => {
     res.redirect("http://localhost:5173/");
   });
 });
-
+app.listen(port, ()=>{
+  console.log("working on port " + port);
+})
 // // Protected route example
 // app.get("/dashboard", (req, res) => {
 //   if (!req.isAuthenticated()) return res.redirect("/login");
